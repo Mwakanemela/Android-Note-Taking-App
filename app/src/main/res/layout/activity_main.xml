@@ -41,6 +41,7 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         app:layout_constraintTop_toBottomOf="@id/noteSearchView"
+        android:layout_marginTop="5dp"
         app:layout_constraintBottom_toTopOf="@id/createNewNoteButton"
         android:id="@+id/noteItemsListRecyclerView"
         app:layout_constraintStart_toStartOf="parent"

@@ -7,11 +7,14 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.notestaking.adapter.NoteListAdapter
 import com.example.notestaking.create_new_note_activity.CreateNewNoteActivity
 import com.example.notestaking.databinding.ActivityMainBinding
 import com.example.notestaking.viewmodel.MainViewModel
+import com.google.android.material.snackbar.Snackbar
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,11 +32,36 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this@MainActivity, CreateNewNoteActivity::class.java)
             startActivity(intent)
         }
-//        listenerSetup()
+        listenerSetup()
         observeSetup()
         recyclerSetup()
     }
 
+    private fun listenerSetup() {
+        // Swipe to delete
+        val itemTouchHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
+            override fun onMove(
+                recyclerView: RecyclerView,
+                viewHolder: RecyclerView.ViewHolder,
+                target: RecyclerView.ViewHolder
+            ): Boolean = false
+
+            override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
+                val currentNotesList = noteListAdapter.currentNotesList()
+                val note = currentNotesList?.get(viewHolder.adapterPosition)
+                viewModel.deleteNote(note!!.id)
+
+                Snackbar.make(binding.noteItemsListRecyclerView, "Note ${note.noteTitle} deleted", Snackbar.LENGTH_LONG)
+                    .setAction("UNDO") {
+                        viewModel.createNote(note)
+                    }
+                    .show()
+            }
+        })
+
+        itemTouchHelper.attachToRecyclerView(binding.noteItemsListRecyclerView)
+
+    }
     private fun recyclerSetup() {
         noteListAdapter = NoteListAdapter(R.layout.note_list_item_layout)
         binding.noteItemsListRecyclerView.layoutManager = LinearLayoutManager(this)
