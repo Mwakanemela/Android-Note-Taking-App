@@ -1,16 +1,12 @@
-package com.example.notestaking.create_new_note_activity
+package com.example.notestaking.ui_activities
 
-import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.activity.viewModels
-import com.example.notestaking.MainActivity
-import com.example.notestaking.R
 import com.example.notestaking.databinding.ActivityCreateNewNoteBinding
 import com.example.notestaking.model.Note
 import com.example.notestaking.viewmodel.MainViewModel
 import com.google.android.material.snackbar.Snackbar
-import java.util.Date
 
 class CreateNewNoteActivity : AppCompatActivity() {
 

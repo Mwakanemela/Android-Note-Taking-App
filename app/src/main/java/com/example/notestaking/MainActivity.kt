@@ -1,18 +1,17 @@
 package com.example.notestaking
 
 import android.content.Intent
-import android.opengl.Visibility
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.notestaking.adapter.NoteListAdapter
-import com.example.notestaking.create_new_note_activity.CreateNewNoteActivity
+import com.example.notestaking.ui_activities.CreateNewNoteActivity
 import com.example.notestaking.databinding.ActivityMainBinding
+import com.example.notestaking.ui_activities.NoteDetailsActivity
 import com.example.notestaking.viewmodel.MainViewModel
 import com.google.android.material.snackbar.Snackbar
 
@@ -63,7 +62,11 @@ class MainActivity : AppCompatActivity() {
 
     }
     private fun recyclerSetup() {
-        noteListAdapter = NoteListAdapter(R.layout.note_list_item_layout)
+        noteListAdapter = NoteListAdapter(R.layout.note_list_item_layout, ) {
+            val intent = Intent(this@MainActivity, NoteDetailsActivity::class.java)
+            intent.putExtra("note", it)
+            startActivity(intent)
+        }
         binding.noteItemsListRecyclerView.layoutManager = LinearLayoutManager(this)
         binding.noteItemsListRecyclerView.adapter = noteListAdapter
     }

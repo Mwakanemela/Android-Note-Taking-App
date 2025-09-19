@@ -13,7 +13,7 @@ import com.example.notestaking.model.Note
 import java.text.DateFormat
 
 
-class NoteListAdapter(private val noteItemLayout: Int): RecyclerView.Adapter<NoteListAdapter.ViewHolder>() {
+class NoteListAdapter(private val noteItemLayout: Int, private val onNoteItemClick: (Note) -> Unit): RecyclerView.Adapter<NoteListAdapter.ViewHolder>() {
 
     private var notesList: List<Note>? = null
 
@@ -34,6 +34,9 @@ class NoteListAdapter(private val noteItemLayout: Int): RecyclerView.Adapter<Not
             holder.noteDescriptionTextView.text = note[position].noteDescription
             val formattedTime = DateFormat.getTimeInstance().format(note[position].createdTime)
             holder.dateTextView.text = formattedTime
+            holder.noteItemContainerConstraintLayout.setOnClickListener {
+                onNoteItemClick(note[position])
+            }
         }
     }
 

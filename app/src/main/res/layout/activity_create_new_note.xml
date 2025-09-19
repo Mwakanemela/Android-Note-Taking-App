@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/item_background"
     android:paddingHorizontal="10dp"
-    tools:context=".create_new_note_activity.CreateNewNoteActivity">
+    tools:context=".ui_activities.CreateNewNoteActivity">
 
     <ImageView
         android:id="@+id/backImageView"
