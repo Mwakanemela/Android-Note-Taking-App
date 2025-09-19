@@ -1,9 +1,12 @@
 package com.example.notestaking.model
 
+import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 @Entity(tableName = "my_notes")
 data class Note(
 
@@ -18,4 +21,4 @@ data class Note(
     var noteDescription: String,
 
     var createdTime: Long
-)
+): Parcelable
