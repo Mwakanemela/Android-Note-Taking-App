@@ -8,7 +8,7 @@ import androidx.activity.viewModels
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.notestaking.adapter.NoteListAdapter
+import com.example.notestaking.adapters.NoteListAdapter
 import com.example.notestaking.ui_activities.CreateNewNoteActivity
 import com.example.notestaking.databinding.ActivityMainBinding
 import com.example.notestaking.ui_activities.NoteDetailsActivity

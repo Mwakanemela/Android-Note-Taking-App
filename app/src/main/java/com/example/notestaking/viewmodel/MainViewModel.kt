@@ -31,4 +31,8 @@ class MainViewModel(application: Application): AndroidViewModel(application) {
     fun getAllNotes(): LiveData<List<Note>>? {
         return allNotes
     }
+
+    fun updateNote(note: Note) {
+        repository.updateNote(note)
+    }
 }

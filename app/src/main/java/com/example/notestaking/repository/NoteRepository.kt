@@ -32,6 +32,7 @@ class NoteRepository(application: Application) {
         }
     }
 
+
     private fun asynchronousInsert(note: Note) {
         noteDao?.createNote(note)
 //        val noteResult = noteDao?.createNote(note)
@@ -57,5 +58,15 @@ class NoteRepository(application: Application) {
     private suspend fun  asynchronousFind(noteTitle: String): List<Note>? = coroutineScope.async(Dispatchers.IO) {
         return@async noteDao?.findNote(noteTitle)
     }.await()
+
+    fun updateNote(updatedNote: Note) {
+        coroutineScope.launch(Dispatchers.IO) {
+            asynchronousUpdate(updatedNote)
+        }
+    }
+
+    private fun asynchronousUpdate(updatedNote: Note) {
+        noteDao?.updateNote(updatedNote)
+    }
 
 }
